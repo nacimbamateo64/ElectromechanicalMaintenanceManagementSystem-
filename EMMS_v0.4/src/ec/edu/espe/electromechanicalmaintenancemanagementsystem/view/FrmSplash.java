@@ -27,6 +27,15 @@ private SystemState state;
 
 public FrmSplash() {
     initComponents();
+    getContentPane().setBackground(Theme.NAVY);
+    getRootPane().setBorder(javax.swing.BorderFactory.createLineBorder(Theme.ORANGE, 2));
+    progressBar.setForeground(Theme.ORANGE);
+    progressBar.setBackground(Theme.NAVY_LIGHT);
+    progressBar.setBorderPainted(false);
+    progressBar.setStringPainted(false);
+    lblStatus.setForeground(Theme.MUTED);
+
+    pack();
     setLocationRelativeTo(null);
 }
 
@@ -77,7 +86,7 @@ private void openLogin() {
 
         lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblTitle.setText("Sistema de Gestión de Mantenimiento Electromecánico");
+        lblTitle.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/electromechanicalmaintenancemanagementsystem/resources/logo_emms.png"))); // NOI18N
 
         progressBar.setStringPainted(true);
 
@@ -92,22 +101,21 @@ private void openLogin() {
                 .addContainerGap()
                 .addComponent(lblStatus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
+            .addComponent(lblTitle, javax.swing.GroupLayout.DEFAULT_SIZE, 684, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addGap(33, 33, 33)
+                .addGap(39, 39, 39)
                 .addComponent(progressBar, javax.swing.GroupLayout.PREFERRED_SIZE, 594, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(44, Short.MAX_VALUE))
-            .addComponent(lblTitle, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(56, 56, 56)
                 .addComponent(lblTitle, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(63, 63, 63)
+                .addGap(18, 18, 18)
                 .addComponent(progressBar, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(72, 72, 72)
+                .addGap(18, 18, 18)
                 .addComponent(lblStatus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(101, 101, 101))
+                .addGap(18, 18, 18))
         );
 
         pack();

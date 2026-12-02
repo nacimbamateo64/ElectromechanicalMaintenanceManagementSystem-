@@ -1,0 +1,188 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package ec.edu.espe.electromechanicalmaintenancemanagementsystem.view;
+
+/**
+ *
+ * @author Nacimba Mateo, Group5, @ESPE
+ */
+public class FrmMain extends javax.swing.JFrame {
+
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMain.class.getName());
+
+    /**
+     * Creates new form FrmMain
+     */
+    public FrmMain() {
+        initComponents();
+        pnlSideBar.setBackground(Theme.SIDEBAR);
+        pnlContent.setBackground(Theme.NAVY);
+        buildSidebar();
+        setSize(1240, 760);
+        setLocationRelativeTo(null);
+    }
+
+    private static final String[][] MODULES = {
+        {"Dashboard", "dashboard"},
+        {"Clientes", "clientes"},
+        {"Equipos", "equipos"},
+        {"Técnicos", "tecnicos"},
+        {"Órdenes de trabajo", "ordenes"},
+        {"Programación", "programacion"},
+        {"Tareas", "tareas"},
+        {"Repuestos", "repuestos"},
+        {"Seguridad", "seguridad"},
+        {"Historial", "historial"},
+        {"Alertas", "alertas"},
+        {"Reportes", "reportes"}
+    };
+
+    private final java.util.Map<String, javax.swing.JButton> navButtons = new java.util.LinkedHashMap<>();
+    private String selectedKey;
+
+    private void buildSidebar() {
+        pnlSideBar.setLayout(new javax.swing.BoxLayout(pnlSideBar, javax.swing.BoxLayout.Y_AXIS));
+        pnlSideBar.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 0, 1, Theme.NAVY_LIGHT));
+
+        javax.swing.JLabel logo = new javax.swing.JLabel();
+        javax.swing.ImageIcon icon = Theme.loadLogo(200);
+        if (icon != null) {
+            logo.setIcon(icon);
+        } else {
+            logo.setText("EMMS");
+            logo.setForeground(Theme.ORANGE);
+            logo.setFont(Theme.FONT_TITLE);
+        }
+        logo.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        logo.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 18, 20, 18));
+        pnlSideBar.add(logo);
+
+        for (String[] module : MODULES) {
+            javax.swing.JButton button = createNavButton(module[0], module[1]);
+            navButtons.put(module[1], button);
+            pnlSideBar.add(button);
+        }
+
+        pnlSideBar.add(javax.swing.Box.createVerticalGlue());
+        selectModule("dashboard");
+    }
+
+    private javax.swing.JButton createNavButton(String text, String key) {
+        javax.swing.JButton button = new javax.swing.JButton(text);
+        button.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        button.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        button.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 42));
+        button.setPreferredSize(new java.awt.Dimension(240, 42));
+        button.setFocusPainted(false);
+        button.setContentAreaFilled(false); // sin esto Windows ignora el color de fondo
+        button.setOpaque(true);
+        button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        paintNavButton(button, false);
+
+        button.addActionListener(e -> selectModule(key));
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent e) {
+                if (!key.equals(selectedKey)) {
+                    button.setBackground(Theme.NAVY_LIGHT);
+                }
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent e) {
+                if (!key.equals(selectedKey)) {
+                    button.setBackground(Theme.SIDEBAR);
+                }
+            }
+        });
+        return button;
+    }
+
+    /**
+     * Seleccionado: fondo azul claro, texto naranja y una barra naranja a la
+     * izquierda.
+     */
+    private void paintNavButton(javax.swing.JButton button, boolean selected) {
+        button.setBackground(selected ? Theme.NAVY_LIGHT : Theme.SIDEBAR);
+        button.setForeground(selected ? Theme.ORANGE : Theme.MUTED);
+        button.setFont(selected ? Theme.FONT_BOLD : Theme.FONT_BODY);
+        button.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createMatteBorder(0, 4, 0, 0, selected ? Theme.ORANGE : Theme.SIDEBAR),
+                javax.swing.BorderFactory.createEmptyBorder(0, 18, 0, 10)));
+    }
+
+    private void selectModule(String key) {
+        selectedKey = key;
+        for (java.util.Map.Entry<String, javax.swing.JButton> entry : navButtons.entrySet()) {
+            paintNavButton(entry.getValue(), entry.getKey().equals(key));
+        }
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        pnlSideBar = new javax.swing.JPanel();
+        pnlContent = new javax.swing.JPanel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("EMMS - Mantenimiento Electromecánico");
+
+        pnlSideBar.setPreferredSize(new java.awt.Dimension(240, 600));
+
+        javax.swing.GroupLayout pnlSideBarLayout = new javax.swing.GroupLayout(pnlSideBar);
+        pnlSideBar.setLayout(pnlSideBarLayout);
+        pnlSideBarLayout.setHorizontalGroup(
+            pnlSideBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 240, Short.MAX_VALUE)
+        );
+        pnlSideBarLayout.setVerticalGroup(
+            pnlSideBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 525, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(pnlSideBar, java.awt.BorderLayout.LINE_START);
+
+        pnlContent.setLayout(new java.awt.CardLayout());
+        getContentPane().add(pnlContent, java.awt.BorderLayout.CENTER);
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new FrmMain().setVisible(true));
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel pnlContent;
+    private javax.swing.JPanel pnlSideBar;
+    // End of variables declaration//GEN-END:variables
+}
