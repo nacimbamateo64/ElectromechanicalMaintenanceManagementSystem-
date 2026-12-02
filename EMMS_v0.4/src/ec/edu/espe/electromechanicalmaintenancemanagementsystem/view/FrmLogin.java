@@ -43,66 +43,66 @@ public class FrmLogin extends javax.swing.JFrame {
         this.state = state;
         this.dataStore = dataStore;
         getRootPane().setDefaultButton(btnLogin);
-        applyTheme();  
-    loadLogo();     
-    pack();    
+        applyTheme();
+        loadLogo();
+        pack();
         setLocationRelativeTo(null);
     }
-    
+
     private void applyTheme() {
-    getContentPane().setBackground(Theme.NAVY);
-    getRootPane().setBorder(BorderFactory.createLineBorder(Theme.ORANGE, 2));
+        getContentPane().setBackground(Theme.NAVY);
+        getRootPane().setBorder(BorderFactory.createLineBorder(Theme.ORANGE, 2));
 
-    jLabel2.setForeground(Theme.WHITE);
-    jLabel3.setForeground(Theme.WHITE);
-    lblError.setForeground(new Color(0xFF6B6B)); // rojo suave, se lee bien sobre azul marino
+        jLabel2.setForeground(Theme.WHITE);
+        jLabel3.setForeground(Theme.WHITE);
+        lblError.setForeground(new Color(0xFF6B6B)); // rojo suave, se lee bien sobre azul marino
 
-    styleField(txtUserName);
-    styleField(txtPassword);
-    stylePrimaryButton(btnLogin);
-    styleSecondaryButton(btnExit);
-}
-
-private void styleField(JTextField field) {
-    field.setBackground(Theme.NAVY_LIGHT);
-    field.setForeground(Theme.WHITE);
-    field.setCaretColor(Theme.ORANGE);
-    field.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(Theme.MUTED, 1),
-            BorderFactory.createEmptyBorder(4, 8, 4, 8)));
-}
-
-private void stylePrimaryButton(JButton button) {
-    button.setBackground(Theme.ORANGE);
-    button.setForeground(Theme.NAVY);
-    styleButtonBase(button);
-}
-
-private void styleSecondaryButton(JButton button) {
-    button.setBackground(Theme.NAVY_LIGHT);
-    button.setForeground(Theme.WHITE);
-    styleButtonBase(button);
-}
-
-private void styleButtonBase(JButton button) {
-    button.setFocusPainted(false);
-    button.setBorderPainted(false);
-    button.setContentAreaFilled(false); // sin esto Windows ignora el color de fondo
-    button.setOpaque(true);
-    button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-}
-
-private void loadLogo() {
-    java.net.URL url = getClass().getResource(
-            "/ec/edu/espe/electromechanicalmaintenancemanagementsystem/resources/logo_emms.png");
-    if (url == null) {
-        return; // si no encuentra la imagen, deja el texto original
+        styleField(txtUserName);
+        styleField(txtPassword);
+        stylePrimaryButton(btnLogin);
+        styleSecondaryButton(btnExit);
     }
-    java.awt.Image scaled = new ImageIcon(url).getImage()
-            .getScaledInstance(260, -1, java.awt.Image.SCALE_SMOOTH);
-    jLabel1.setText("");
-    jLabel1.setIcon(new ImageIcon(scaled));
-}
+
+    private void styleField(JTextField field) {
+        field.setBackground(Theme.NAVY_LIGHT);
+        field.setForeground(Theme.WHITE);
+        field.setCaretColor(Theme.ORANGE);
+        field.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Theme.MUTED, 1),
+                BorderFactory.createEmptyBorder(4, 8, 4, 8)));
+    }
+
+    private void stylePrimaryButton(JButton button) {
+        button.setBackground(Theme.ORANGE);
+        button.setForeground(Theme.NAVY);
+        styleButtonBase(button);
+    }
+
+    private void styleSecondaryButton(JButton button) {
+        button.setBackground(Theme.NAVY_LIGHT);
+        button.setForeground(Theme.WHITE);
+        styleButtonBase(button);
+    }
+
+    private void styleButtonBase(JButton button) {
+        button.setFocusPainted(false);
+        button.setBorderPainted(false);
+        button.setContentAreaFilled(false); // sin esto Windows ignora el color de fondo
+        button.setOpaque(true);
+        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+    }
+
+    private void loadLogo() {
+        java.net.URL url = getClass().getResource(
+                "/ec/edu/espe/electromechanicalmaintenancemanagementsystem/resources/logo_emms.png");
+        if (url == null) {
+            return; // si no encuentra la imagen, deja el texto original
+        }
+        java.awt.Image scaled = new ImageIcon(url).getImage()
+                .getScaledInstance(260, -1, java.awt.Image.SCALE_SMOOTH);
+        jLabel1.setText("");
+        jLabel1.setIcon(new ImageIcon(scaled));
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -224,7 +224,7 @@ private void loadLogo() {
         Optional<AppUser> user = authController.login(txtUserName.getText(), txtPassword.getPassword());
         txtPassword.setText("");
         if (user.isPresent()) {
-            new FrmClient(state, dataStore, user.get()).setVisible(true);
+            new FrmMain(state, dataStore, user.get()).setVisible(true);
             dispose();
             return;
         }

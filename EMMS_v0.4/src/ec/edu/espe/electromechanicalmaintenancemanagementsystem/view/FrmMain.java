@@ -4,6 +4,10 @@
  */
 package ec.edu.espe.electromechanicalmaintenancemanagementsystem.view;
 
+import ec.edu.espe.electromechanicalmaintenancemanagementsystem.model.AppUser;
+import ec.edu.espe.electromechanicalmaintenancemanagementsystem.model.PersistenceStore;
+import ec.edu.espe.electromechanicalmaintenancemanagementsystem.model.SystemState;
+
 /**
  *
  * @author Nacimba Mateo, Group5, @ESPE
@@ -15,13 +19,17 @@ public class FrmMain extends javax.swing.JFrame {
     /**
      * Creates new form FrmMain
      */
-    public FrmMain() {
+    public FrmMain(SystemState state, PersistenceStore dataStore, AppUser currentUser) {
+        this.state = state;
+        this.dataStore = dataStore;
+        this.currentUser = currentUser;
         initComponents();
         pnlSideBar.setBackground(Theme.SIDEBAR);
         pnlContent.setBackground(Theme.NAVY);
         buildSidebar();
         setSize(1240, 760);
         setLocationRelativeTo(null);
+        showModule("dashboard");
     }
 
     private static final String[][] MODULES = {
@@ -41,6 +49,10 @@ public class FrmMain extends javax.swing.JFrame {
 
     private final java.util.Map<String, javax.swing.JButton> navButtons = new java.util.LinkedHashMap<>();
     private String selectedKey;
+    private final SystemState state;
+    private final PersistenceStore dataStore;
+    private final AppUser currentUser;
+    private final java.util.Set<String> loadedCards = new java.util.HashSet<>();
 
     private void buildSidebar() {
         pnlSideBar.setLayout(new javax.swing.BoxLayout(pnlSideBar, javax.swing.BoxLayout.Y_AXIS));
@@ -81,7 +93,7 @@ public class FrmMain extends javax.swing.JFrame {
         button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
         paintNavButton(button, false);
 
-        button.addActionListener(e -> selectModule(key));
+        button.addActionListener(e -> showModule(key));
         button.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseEntered(java.awt.event.MouseEvent e) {
@@ -120,6 +132,45 @@ public class FrmMain extends javax.swing.JFrame {
         }
     }
 
+    private void showModule(String key) {
+        if (!loadedCards.contains(key)) {
+            pnlContent.add(createCard(key), key);
+            loadedCards.add(key);
+        }
+        ((java.awt.CardLayout) pnlContent.getLayout()).show(pnlContent, key);
+        selectModule(key);
+    }
+
+    private javax.swing.JPanel createCard(String key) {
+        if (key.equals("clientes")) {
+            return new PnlClients(state, dataStore);
+        }
+        return createPlaceholder(moduleTitle(key));
+    }
+
+    private String moduleTitle(String key) {
+        for (String[] module : MODULES) {
+            if (module[1].equals(key)) {
+                return module[0];
+            }
+        }
+        return key;
+    }
+
+    /**
+     * Pantalla temporal para los módulos que todavía no tienen interfaz.
+     */
+    private javax.swing.JPanel createPlaceholder(String title) {
+        javax.swing.JPanel panel = new javax.swing.JPanel(new java.awt.GridBagLayout());
+        panel.setBackground(Theme.NAVY);
+        javax.swing.JLabel label = new javax.swing.JLabel("<html><div style='text-align:center'>"
+                + "<span style='font-size:22px;color:#F5A301'><b>" + title + "</b></span><br><br>"
+                + "<span style='color:#B7C4DA'>Este módulo se agregará en un próximo paso.</span>"
+                + "</div></html>");
+        panel.add(label);
+        return panel;
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -156,30 +207,7 @@ public class FrmMain extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FrmMain().setVisible(true));
-    }
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel pnlContent;
