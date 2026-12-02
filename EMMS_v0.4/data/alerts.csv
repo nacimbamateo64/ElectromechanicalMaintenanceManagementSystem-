@@ -1,0 +1,4 @@
+﻿"Alert Id","High Severity","Message","Pending","Resolved","Severity"
+"1","true","Water pump vibration above normal level","true","false","High"
+"2","true","Transformer temperature approaching limit","true","false","High"
+"3","false","Generator fuel level low","false","true","Low"

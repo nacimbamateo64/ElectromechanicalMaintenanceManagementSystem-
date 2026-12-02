@@ -1,0 +1,30 @@
+[
+  {
+    "partId": 1,
+    "name": "Bearing 6205",
+    "stockQuantity": 20,
+    "unitCost": 8.5,
+    "supplier": "Rodamientos Quito"
+  },
+  {
+    "partId": 2,
+    "name": "Contactor 25A",
+    "stockQuantity": 12,
+    "unitCost": 22.0,
+    "supplier": "ElectroAndina"
+  },
+  {
+    "partId": 3,
+    "name": "Industrial grease 1kg",
+    "stockQuantity": 30,
+    "unitCost": 6.75,
+    "supplier": "Lubricantes del Ecuador"
+  },
+  {
+    "partId": 4,
+    "name": "Run capacitor 40uF",
+    "stockQuantity": 15,
+    "unitCost": 11.2,
+    "supplier": "ElectroAndina"
+  }
+]

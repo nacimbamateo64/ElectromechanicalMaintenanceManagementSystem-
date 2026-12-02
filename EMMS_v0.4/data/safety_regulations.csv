@@ -1,0 +1,4 @@
+﻿"Regulation Id","Description","High Risk","Risk Level","Title"
+"1","Disconnect and lock the power source before touching any equipment.","true","High","Lockout/Tagout"
+"2","Use insulated gloves, safety glasses and safety boots during the work.","false","Medium","Personal protective equipment"
+"3","Keep guards in place and verify that rotating parts have fully stopped.","false","Medium","Moving parts guard"

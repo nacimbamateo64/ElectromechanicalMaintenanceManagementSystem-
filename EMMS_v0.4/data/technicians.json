@@ -1,0 +1,10 @@
+[
+  {
+    "technicianId": 1,
+    "role": "Technician",
+    "name": "Marco",
+    "expertise": "Engineer",
+    "availabilityStatus": true,
+    "reviewedHistoryIds": []
+  }
+]

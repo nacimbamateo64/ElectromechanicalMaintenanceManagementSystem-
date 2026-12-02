@@ -1,0 +1,15 @@
+Service ID,Service Name,Service Type,Category,Default Priority,Task Type,Immediate Attention,Price USD
+1,"Reparación o rebobinado de motor pequeño",CorrectiveService,Correctivo,medium,Correctivo,false,85.00
+2,"Inspección y diagnóstico de motor",DiagnosticService,Diagnóstico,medium,Inspección,false,25.00
+3,"Mantenimiento preventivo de motor eléctrico",PreventiveService,Preventivo,low,Preventivo,false,45.00
+4,"Cambio de rodamientos",CorrectiveService,Correctivo,medium,Correctivo,false,55.00
+5,"Reparación de cableado eléctrico",CorrectiveService,Correctivo,medium,Correctivo,false,40.00
+6,"Reparación y mantenimiento de bombas",CorrectiveService,Correctivo,medium,Correctivo,false,65.00
+7,"Mantenimiento de ventiladores industriales",PreventiveService,Preventivo,low,Preventivo,false,50.00
+8,"Inspección de tablero de control",DiagnosticService,Diagnóstico,medium,Inspección,false,35.00
+9,"Cambio de contactor o relé (mano de obra)",CorrectiveService,Correctivo,medium,Correctivo,false,30.00
+10,"Mantenimiento de generadores",PreventiveService,Preventivo,low,Preventivo,false,90.00
+11,"Inspección de alineación y vibración",DiagnosticService,Diagnóstico,medium,Inspección,false,60.00
+12,"Visita técnica de emergencia",EmergencyService,Emergencia,high,Correctivo,true,75.00
+13,"Limpieza y lubricación",PreventiveService,Preventivo,low,Preventivo,false,20.00
+14,"Prueba de aislamiento",DiagnosticService,Diagnóstico,medium,Inspección,false,35.00

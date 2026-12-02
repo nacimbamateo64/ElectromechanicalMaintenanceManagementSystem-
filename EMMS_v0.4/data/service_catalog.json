@@ -1,0 +1,142 @@
+[
+  {
+    "serviceId": 1,
+    "serviceName": "Reparación o rebobinado de motor pequeño",
+    "serviceType": "CorrectiveService",
+    "category": "Correctivo",
+    "defaultPriority": "medium",
+    "taskType": "Correctivo",
+    "requiresImmediateAttention": false,
+    "priceUSD": 85.0
+  },
+  {
+    "serviceId": 2,
+    "serviceName": "Inspección y diagnóstico de motor",
+    "serviceType": "DiagnosticService",
+    "category": "Diagnóstico",
+    "defaultPriority": "medium",
+    "taskType": "Inspección",
+    "requiresImmediateAttention": false,
+    "priceUSD": 25.0
+  },
+  {
+    "serviceId": 3,
+    "serviceName": "Mantenimiento preventivo de motor eléctrico",
+    "serviceType": "PreventiveService",
+    "category": "Preventivo",
+    "defaultPriority": "low",
+    "taskType": "Preventivo",
+    "requiresImmediateAttention": false,
+    "priceUSD": 45.0
+  },
+  {
+    "serviceId": 4,
+    "serviceName": "Cambio de rodamientos",
+    "serviceType": "CorrectiveService",
+    "category": "Correctivo",
+    "defaultPriority": "medium",
+    "taskType": "Correctivo",
+    "requiresImmediateAttention": false,
+    "priceUSD": 55.0
+  },
+  {
+    "serviceId": 5,
+    "serviceName": "Reparación de cableado eléctrico",
+    "serviceType": "CorrectiveService",
+    "category": "Correctivo",
+    "defaultPriority": "medium",
+    "taskType": "Correctivo",
+    "requiresImmediateAttention": false,
+    "priceUSD": 40.0
+  },
+  {
+    "serviceId": 6,
+    "serviceName": "Reparación y mantenimiento de bombas",
+    "serviceType": "CorrectiveService",
+    "category": "Correctivo",
+    "defaultPriority": "medium",
+    "taskType": "Correctivo",
+    "requiresImmediateAttention": false,
+    "priceUSD": 65.0
+  },
+  {
+    "serviceId": 7,
+    "serviceName": "Mantenimiento de ventiladores industriales",
+    "serviceType": "PreventiveService",
+    "category": "Preventivo",
+    "defaultPriority": "low",
+    "taskType": "Preventivo",
+    "requiresImmediateAttention": false,
+    "priceUSD": 50.0
+  },
+  {
+    "serviceId": 8,
+    "serviceName": "Inspección de tablero de control",
+    "serviceType": "DiagnosticService",
+    "category": "Diagnóstico",
+    "defaultPriority": "medium",
+    "taskType": "Inspección",
+    "requiresImmediateAttention": false,
+    "priceUSD": 35.0
+  },
+  {
+    "serviceId": 9,
+    "serviceName": "Cambio de contactor o relé (mano de obra)",
+    "serviceType": "CorrectiveService",
+    "category": "Correctivo",
+    "defaultPriority": "medium",
+    "taskType": "Correctivo",
+    "requiresImmediateAttention": false,
+    "priceUSD": 30.0
+  },
+  {
+    "serviceId": 10,
+    "serviceName": "Mantenimiento de generadores",
+    "serviceType": "PreventiveService",
+    "category": "Preventivo",
+    "defaultPriority": "low",
+    "taskType": "Preventivo",
+    "requiresImmediateAttention": false,
+    "priceUSD": 90.0
+  },
+  {
+    "serviceId": 11,
+    "serviceName": "Inspección de alineación y vibración",
+    "serviceType": "DiagnosticService",
+    "category": "Diagnóstico",
+    "defaultPriority": "medium",
+    "taskType": "Inspección",
+    "requiresImmediateAttention": false,
+    "priceUSD": 60.0
+  },
+  {
+    "serviceId": 12,
+    "serviceName": "Visita técnica de emergencia",
+    "serviceType": "EmergencyService",
+    "category": "Emergencia",
+    "defaultPriority": "high",
+    "taskType": "Correctivo",
+    "requiresImmediateAttention": true,
+    "priceUSD": 75.0
+  },
+  {
+    "serviceId": 13,
+    "serviceName": "Limpieza y lubricación",
+    "serviceType": "PreventiveService",
+    "category": "Preventivo",
+    "defaultPriority": "low",
+    "taskType": "Preventivo",
+    "requiresImmediateAttention": false,
+    "priceUSD": 20.0
+  },
+  {
+    "serviceId": 14,
+    "serviceName": "Prueba de aislamiento",
+    "serviceType": "DiagnosticService",
+    "category": "Diagnóstico",
+    "defaultPriority": "medium",
+    "taskType": "Inspección",
+    "requiresImmediateAttention": false,
+    "priceUSD": 35.0
+  }
+]

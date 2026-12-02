@@ -1,0 +1,59 @@
+[
+  {
+    "_id": 2,
+    "_class": "Client",
+    "parentClass": "Person",
+    "clientId": 2,
+    "role": "Client",
+    "name": "Renata Olalla",
+    "contactInfo": "0983483842",
+    "address": "Valle de los Chillos",
+    "equipmentIds": [
+      1
+    ]
+  },
+  {
+    "_id": 3,
+    "_class": "Client",
+    "parentClass": "Person",
+    "clientId": 3,
+    "role": "Client",
+    "name": "Renata Olalla",
+    "contactInfo": "0983483875",
+    "address": "la Armenia",
+    "equipmentIds": []
+  },
+  {
+    "_id": 4,
+    "_class": "Client",
+    "parentClass": "Person",
+    "clientId": 4,
+    "role": "Client",
+    "name": "Enrique Nacimba",
+    "contactInfo": "0976542897",
+    "address": "Amaguana",
+    "equipmentIds": []
+  },
+  {
+    "_id": 5,
+    "_class": "Client",
+    "parentClass": "Person",
+    "clientId": 5,
+    "role": "Client",
+    "name": "Mateo Nacimba",
+    "contactInfo": "0987654321",
+    "address": "La Argelia",
+    "equipmentIds": []
+  },
+  {
+    "_id": 6,
+    "_class": "Client",
+    "parentClass": "Person",
+    "clientId": 6,
+    "role": "Client",
+    "name": "EdisoN lascnao",
+    "contactInfo": "0988979538",
+    "address": "Quito",
+    "equipmentIds": []
+  }
+]

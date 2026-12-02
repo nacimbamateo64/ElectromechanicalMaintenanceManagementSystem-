@@ -1,0 +1,16 @@
+[
+  {
+    "scheduleId": 1,
+    "frequency": "Monthly",
+    "scheduleDate": "2026-12-01",
+    "isPreventive": true,
+    "workOrderIds": [1]
+  },
+  {
+    "scheduleId": 2,
+    "frequency": "Quarterly",
+    "scheduleDate": "2027-02-01",
+    "isPreventive": true,
+    "workOrderIds": [2]
+  }
+]

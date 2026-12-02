@@ -1,0 +1,5 @@
+﻿"Task Id","Completed","Estimated Duration","Pending","Task Description","Task Type"
+"1","true","1.5","false","Inspect electrical connections","Preventive"
+"2","true","2.0","false","Clean and lubricate moving parts","Preventive"
+"3","false","1.0","true","Check pump motor performance and water flow","Preventive"
+"4","true","1.0","false","Compressor oil change","Preventive"
