@@ -44,7 +44,8 @@ public class FrmMain extends javax.swing.JFrame {
         {"Seguridad", "seguridad"},
         {"Historial", "historial"},
         {"Alertas", "alertas"},
-        {"Reportes", "reportes"}
+        {"Reportes", "reportes"},
+        {"Analítica de clientes", "analitica"}
     };
 
     private final java.util.Map<String, javax.swing.JButton> navButtons = new java.util.LinkedHashMap<>();
@@ -75,6 +76,7 @@ public class FrmMain extends javax.swing.JFrame {
             javax.swing.JButton button = createNavButton(module[0], module[1]);
             navButtons.put(module[1], button);
             pnlSideBar.add(button);
+            
         }
 
         pnlSideBar.add(javax.swing.Box.createVerticalGlue());
@@ -142,13 +144,16 @@ public class FrmMain extends javax.swing.JFrame {
     }
 
     private javax.swing.JPanel createCard(String key) {
-        if (key.equals("clientes")) {
-            return new PnlClients(state, dataStore);
+             if (key.equals("reportes")) {
+            return new PnlReports(state, dataStore);
+        }
+        if (key.equals("analitica")) {
+            return new PnlClientAnalytics(state);
         }
         return createPlaceholder(moduleTitle(key));
     }
-
     private String moduleTitle(String key) {
+        
         for (String[] module : MODULES) {
             if (module[1].equals(key)) {
                 return module[0];
