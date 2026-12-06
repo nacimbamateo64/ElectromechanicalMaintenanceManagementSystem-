@@ -46,5 +46,13 @@
     "contactInfo": "0983155059",
     "address": "El EJido",
     "equipmentIds": []
+  },
+  {
+    "clientId": 9,
+    "role": "Client",
+    "name": "Mariel Lanchimba",
+    "contactInfo": "0987654312",
+    "address": "Atacames",
+    "equipmentIds": []
   }
 ]

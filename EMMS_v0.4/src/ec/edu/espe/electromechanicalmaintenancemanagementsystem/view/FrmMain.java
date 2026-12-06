@@ -54,6 +54,7 @@ public class FrmMain extends javax.swing.JFrame {
     private final PersistenceStore dataStore;
     private final AppUser currentUser;
     private final java.util.Set<String> loadedCards = new java.util.HashSet<>();
+    private PnlDashBoard dashboardPanel;
 
     private void buildSidebar() {
         pnlSideBar.setLayout(new javax.swing.BoxLayout(pnlSideBar, javax.swing.BoxLayout.Y_AXIS));
@@ -76,7 +77,7 @@ public class FrmMain extends javax.swing.JFrame {
             javax.swing.JButton button = createNavButton(module[0], module[1]);
             navButtons.put(module[1], button);
             pnlSideBar.add(button);
-            
+
         }
 
         pnlSideBar.add(javax.swing.Box.createVerticalGlue());
@@ -141,10 +142,20 @@ public class FrmMain extends javax.swing.JFrame {
         }
         ((java.awt.CardLayout) pnlContent.getLayout()).show(pnlContent, key);
         selectModule(key);
+        if (key.equals("dashboard") && dashboardPanel != null) {
+            dashboardPanel.refresh();
+        }
     }
 
-    private javax.swing.JPanel createCard(String key) {
-             if (key.equals("reportes")) {
+        private javax.swing.JPanel createCard(String key) {
+        if (key.equals("dashboard")) {
+            dashboardPanel = new PnlDashBoard(state, this::showModule);
+            return dashboardPanel;
+        }
+        if (key.equals("clientes")) {
+            return new PnlClients(state, dataStore);
+        }
+        if (key.equals("reportes")) {
             return new PnlReports(state, dataStore);
         }
         if (key.equals("analitica")) {
@@ -152,8 +163,10 @@ public class FrmMain extends javax.swing.JFrame {
         }
         return createPlaceholder(moduleTitle(key));
     }
+    
+
     private String moduleTitle(String key) {
-        
+
         for (String[] module : MODULES) {
             if (module[1].equals(key)) {
                 return module[0];
@@ -212,7 +225,6 @@ public class FrmMain extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel pnlContent;
