@@ -10,7 +10,7 @@ reportes en tabla, PDF e impresión. Todos los datos viven en MongoDB Atlas.
 | Capa | Paquete | Ejemplos |
 |---|---|---|
 | **Modelo** | `model` | `Client`, `Equipment`, `WorkOrder`, `Part`, `MaintenanceService` (+4 subclases), `WorkOrderService` (reglas), `CostCalculator` (cálculos), `MongoDataStore` (persistencia), `ReportGenerator`, `PdfReportWriter` |
-| **Vista** | `view` | `FrmSplash`, `FrmLogin`, `FrmMain` (menús + `CardLayout`), `PnlClients`, `PnlWorkOrders`, `PnlBilling`, `PnlReports`… |
+| **Vista** | `view` | `FrmSplash`, `FrmLogin`, `FrmMain` (menús + `CardLayout`), `FrmClients`, `FrmWorkOrders`, `FrmBilling`, `FrmReports`… (formularios del diseñador de NetBeans, `.java` + `.form`) |
 | **Controlador** | `controller` | `ClientController`, `WorkOrderController`, `BillingController`, `ReportController`, `UserController`, `AppContext` (sesión y permisos) |
 
 Las vistas nunca hablan con MongoDB: llaman a un controlador; el controlador verifica el permiso,
@@ -18,7 +18,7 @@ delega las reglas al modelo y guarda los documentos modificados. Los eventos `ac
 solo leen el formulario y llaman al controlador.
 
 ## 3. Operaciones CRUD (miércoles)
-Módulo principal: **Gestión → Clientes** (`PnlClients` + `ClientController`).
+Módulo principal: **Gestión → Clientes** (`FrmClients` + `ClientController`).
 * **Create**: `createClient()` valida (`ClientValidator`), rechaza teléfonos duplicados, asigna el
   siguiente ID (`Identifiable.nextId`) y guarda con `MongoDataStore.saveClient()`.
 * **Read All**: `getAllClients()` – tabla con `JTable` + `TableRowSorter` (ordenar por columna).
@@ -28,8 +28,10 @@ Módulo principal: **Gestión → Clientes** (`PnlClients` + `ClientController`)
   borrar clientes con equipos u órdenes.
 * **Limpiar / Refrescar**: limpia el formulario / vuelve a leer Atlas.
 
-La misma plantilla (`AbstractCrudPanel`, patrón *Template Method*) se usa en equipos, técnicos,
-repuestos, normas, programación, catálogo y usuarios.
+El mismo diseño y el mismo flujo CRUD se usan en equipos, técnicos, repuestos, normas,
+programación, catálogo y usuarios. Cada pantalla es un formulario del diseñador de NetBeans
+(`FrmEquipment.form`, `FrmTechnicians.form`, …): cada botón solo llama a su método
+(`saveClient()`, `updateClient()`, `deleteClient()`…), que contiene la lógica.
 
 ## 4. Protección de contraseñas
 `PasswordHasher` usa **PBKDF2WithHmacSHA256**, 65 000 iteraciones, salt aleatorio de 16 bytes
@@ -94,7 +96,7 @@ Enum `Role` (Administrator, Technician, Receptionist) con un conjunto de `Permis
 
 ## 10. Reportes, PDF e impresión (viernes)
 * `ReportGenerator` produce un `ReportDocument` (columnas, filas, totales, filtros) para 7 reportes.
-* `PnlReports` lo muestra en `JTable` (ordenable); el PDF y la impresión usan **las filas en el
+* `FrmReports` lo muestra en `JTable` (ordenable); el PDF y la impresión usan **las filas en el
   mismo orden de la tabla**.
 * `PdfReportWriter` (Apache PDFBox): A4, logotipo, encabezado azul oscuro, encabezado de tabla
   repetido en cada página, totales, firma y "Página X de Y".
@@ -102,9 +104,9 @@ Enum `Role` (Administrator, Technician, Receptionist) con un conjunto de `Permis
   con diálogo; la cancelación se informa) y *Vista previa* (páginas renderizadas).
 
 ## 11. Clases más importantes
-`FrmMain`, `PnlWorkOrders`, `WorkOrderService`, `CostCalculator`, `WorkOrderController`,
+`FrmMain`, `FrmWorkOrders`, `WorkOrderService`, `CostCalculator`, `WorkOrderController`,
 `BillingService`, `ReportGenerator`, `PdfReportWriter`, `MongoDataStore`, `MongoConnection`,
-`Role`/`Permission`, `PasswordHasher`, `AbstractCrudPanel`.
+`Role`/`Permission`, `PasswordHasher`, `ModuleForm`.
 
 ## 12. Demostración paso a paso (≈10 minutos)
 1. **Splash y Login** – ingresar como `admin`. Mostrar el nombre y rol en el encabezado.

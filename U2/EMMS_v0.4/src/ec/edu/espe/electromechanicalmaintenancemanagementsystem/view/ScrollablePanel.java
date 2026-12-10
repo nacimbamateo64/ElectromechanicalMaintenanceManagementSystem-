@@ -14,6 +14,12 @@ import javax.swing.Scrollable;
  */
 public class ScrollablePanel extends JPanel implements Scrollable {
 
+    /** Used by the forms of the GUI builder (custom creation code of the side form panel). */
+    public ScrollablePanel() {
+        super(new BorderLayout());
+        setOpaque(false);
+    }
+
     public ScrollablePanel(Component content) {
         super(new BorderLayout());
         setOpaque(false);

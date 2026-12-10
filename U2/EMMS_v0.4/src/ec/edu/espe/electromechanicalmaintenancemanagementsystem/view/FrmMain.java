@@ -14,8 +14,6 @@ import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Component;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.GridBagLayout;
 import java.awt.Toolkit;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -23,17 +21,13 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.swing.BorderFactory;
-import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
-import javax.swing.JProgressBar;
 import javax.swing.SwingWorker;
 import javax.swing.UIManager;
 
@@ -56,12 +50,8 @@ public class FrmMain extends javax.swing.JFrame implements Navigator {
     private final AppUser currentUser;
     private final UserStore userStore = new UserStore(Path.of("data"));
     private AppContext context;
-    private final Map<String, ModulePanel> cards = new HashMap<>();
+    private final Map<String, ModuleForm> cards = new HashMap<>();
     private final Map<String, JMenuItem> menuItems = new LinkedHashMap<>();
-    private final JLabel lblModule = new JLabel("Inicio");
-    private final JLabel lblStatus = new JLabel("Listo");
-    private final JLabel lblConnection = new JLabel();
-    private final JLabel lblErrorMessage = new JLabel();
     private String currentCard;
 
     /** Creates the main window after a successful login (same signature used by FrmLogin). */
@@ -73,9 +63,8 @@ public class FrmMain extends javax.swing.JFrame implements Navigator {
         initComponents();
         registerMenuItems();
         styleMenuBar();
-        buildHeader();
-        buildStatusBar();
-        buildFixedCards();
+        configureHeader();
+        configureStatusBar();
         ImageIcon icon = Theme.loadLogo(64);
         if (icon != null) {
             setIconImage(icon.getImage());
@@ -146,68 +135,25 @@ public class FrmMain extends javax.swing.JFrame implements Navigator {
         }
     }
 
-    private void buildHeader() {
-        pnlHeader.setBackground(Theme.NAVY);
-        pnlHeader.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 0, 3, 0, Theme.ORANGE),
-                BorderFactory.createEmptyBorder(6, 14, 6, 16)));
-        JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 0));
-        left.setOpaque(false);
-        JLabel logo = new JLabel();
+    /** Data of the session in the header designed in the form (logo, user and role). */
+    private void configureHeader() {
+        UiKit.addMatteBorder(pnlHeader, 0, 0, 3, 0, Theme.ORANGE, true);
         ImageIcon icon = Theme.loadLogo(96);
         if (icon != null) {
-            logo.setIcon(icon);
-        } else {
-            logo.setText("EMMS");
-            logo.setFont(Theme.FONT_TITLE);
-            logo.setForeground(Theme.ORANGE);
+            lblLogo.setText(null);
+            lblLogo.setIcon(icon);
         }
-        left.add(logo);
-        JPanel titles = new JPanel();
-        titles.setOpaque(false);
-        titles.setLayout(new BoxLayout(titles, BoxLayout.Y_AXIS));
-        JLabel system = new JLabel("Sistema de Gestión de Mantenimiento Electromecánico");
-        system.setFont(Theme.FONT_SMALL);
-        system.setForeground(Theme.MUTED);
-        lblModule.setFont(Theme.FONT_SECTION);
-        lblModule.setForeground(Theme.WHITE);
-        titles.add(system);
-        titles.add(lblModule);
-        left.add(titles);
-
-        JPanel right = new JPanel();
-        right.setOpaque(false);
-        right.setLayout(new BoxLayout(right, BoxLayout.Y_AXIS));
-        JLabel user = new JLabel(currentUser.getFullName().isBlank() ? currentUser.getUsername()
+        lblUser.setText(currentUser.getFullName().isBlank() ? currentUser.getUsername()
                 : currentUser.getDisplayName() + "  (" + currentUser.getUsername() + ")");
-        user.setFont(Theme.FONT_UI_BOLD);
-        user.setForeground(Theme.WHITE);
-        user.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        JLabel role = new JLabel("Rol: " + currentUser.getRoleType().getLabel());
-        role.setFont(Theme.FONT_SMALL);
-        role.setForeground(Theme.ORANGE);
-        role.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        right.add(user);
-        right.add(role);
-        pnlHeader.add(left, BorderLayout.WEST);
-        pnlHeader.add(right, BorderLayout.EAST);
+        lblRole.setText("Rol: " + currentUser.getRoleType().getLabel());
     }
 
-    private void buildStatusBar() {
-        pnlStatusBar.setBackground(Theme.SURFACE);
-        pnlStatusBar.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Theme.BORDER),
-                BorderFactory.createEmptyBorder(4, 14, 4, 14)));
-        lblStatus.setFont(Theme.FONT_SMALL);
-        lblStatus.setForeground(Theme.TEXT_MUTED);
-        lblConnection.setFont(Theme.FONT_SMALL);
-        JLabel date = new JLabel("   |   " + LocalDate.now() + "   |   EMMS v0.4");
-        date.setFont(Theme.FONT_SMALL);
-        date.setForeground(Theme.TEXT_MUTED);
-        JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
-        right.setOpaque(false);
-        right.add(lblConnection);
-        right.add(date);
-        pnlStatusBar.add(lblStatus, BorderLayout.WEST);
-        pnlStatusBar.add(right, BorderLayout.EAST);
+    /** Date, version and connection state of the status bar designed in the form. */
+    private void configureStatusBar() {
+        UiKit.addMatteBorder(pnlStatusBar, 1, 0, 0, 0, Theme.BORDER, true);
+        lblDate.setText("   |   " + LocalDate.now() + "   |   EMMS v0.4");
+        UiKit.styleButton(btnRetryConnection, UiKit.Kind.NEW);
+        UiKit.styleButton(btnErrorLogout, UiKit.Kind.NEUTRAL);
         setConnectionStatus(null);
     }
 
@@ -222,40 +168,6 @@ public class FrmMain extends javax.swing.JFrame implements Navigator {
             lblConnection.setText("● MongoDB Atlas: sin conexión");
             lblConnection.setForeground(Theme.RED);
         }
-    }
-
-    private void buildFixedCards() {
-        pnlContent.setBackground(Theme.BACKGROUND);
-        JPanel loading = new JPanel(new GridBagLayout());
-        loading.setBackground(Theme.BACKGROUND);
-        JPanel box = new JPanel(new BorderLayout(0, 10));
-        box.setOpaque(false);
-        JLabel text = new JLabel("Cargando información desde MongoDB Atlas...", JLabel.CENTER);
-        text.setFont(Theme.FONT_SECTION);
-        text.setForeground(Theme.NAVY);
-        JProgressBar progress = new JProgressBar();
-        progress.setIndeterminate(true);
-        progress.setPreferredSize(new Dimension(320, 8));
-        box.add(text, BorderLayout.NORTH);
-        box.add(progress, BorderLayout.CENTER);
-        loading.add(box);
-        pnlContent.add(loading, CARD_LOADING);
-
-        JPanel error = new JPanel(new GridBagLayout());
-        error.setBackground(Theme.BACKGROUND);
-        JPanel errorBox = UiKit.card();
-        errorBox.setPreferredSize(new Dimension(620, 260));
-        errorBox.add(UiKit.sectionTitle("No se pudo conectar con MongoDB Atlas"), BorderLayout.NORTH);
-        lblErrorMessage.setFont(Theme.FONT_UI);
-        lblErrorMessage.setVerticalAlignment(JLabel.TOP);
-        errorBox.add(lblErrorMessage, BorderLayout.CENTER);
-        JButton retry = UiKit.button("Reintentar conexión", UiKit.Kind.NEW);
-        JButton logout = UiKit.button("Cerrar sesión", UiKit.Kind.NEUTRAL);
-        retry.addActionListener(event -> loadDataFromAtlas());
-        logout.addActionListener(event -> handleMenu("logout"));
-        errorBox.add(UiKit.buttonRow(retry, logout), BorderLayout.SOUTH);
-        error.add(errorBox);
-        pnlContent.add(error, CARD_ERROR);
     }
 
     // ------------------------------------------------------------------ data loading
@@ -301,7 +213,7 @@ public class FrmMain extends javax.swing.JFrame implements Navigator {
     }
 
     private void onDataChanged() {
-        for (Map.Entry<String, ModulePanel> entry : cards.entrySet()) {
+        for (Map.Entry<String, ModuleForm> entry : cards.entrySet()) {
             if (entry.getKey().equals(currentCard) || entry.getKey().equals("dashboard")) {
                 entry.getValue().refreshData();
             }
@@ -452,27 +364,27 @@ public class FrmMain extends javax.swing.JFrame implements Navigator {
             switch (key) {
                 case "stock":
                     showModule("parts", "Inventario > Control de existencias");
-                    ((PnlParts) cards.get("parts")).focusStockControl();
+                    ((FrmParts) cards.get("parts")).focusStockControl();
                     break;
                 case "stockAlerts":
                     showModule("alerts", "Inventario > Alertas de stock");
-                    ((PnlAlerts) cards.get("alerts")).showInventoryAlerts();
+                    ((FrmAlerts) cards.get("alerts")).showInventoryAlerts();
                     break;
                 case "alerts":
                     showModule("alerts", "Inicio > Alertas del sistema");
-                    ((PnlAlerts) cards.get("alerts")).showAllAlerts();
+                    ((FrmAlerts) cards.get("alerts")).showAllAlerts();
                     break;
                 case "quotes":
                 case "vouchers":
                 case "voucherHistory":
                     showModule("billing", "Facturación y costos > " + menuItems.get(key).getText());
-                    ((PnlBilling) cards.get("billing")).showMode(key.equals("quotes") ? "quotes"
+                    ((FrmBilling) cards.get("billing")).showMode(key.equals("quotes") ? "quotes"
                             : key.equals("vouchers") ? "vouchers" : "history");
                     break;
                 default:
                     if (key.startsWith("report")) {
                         showModule("reports", "Reportes > " + menuItems.get(key).getText());
-                        ((PnlReports) cards.get("reports")).selectReport(reportTypeOf(key));
+                        ((FrmReports) cards.get("reports")).selectReport(reportTypeOf(key));
                     } else {
                         JMenuItem item = menuItems.get(key);
                         showModule(key, item == null ? "Inicio" : breadcrumb(item));
@@ -517,7 +429,7 @@ public class FrmMain extends javax.swing.JFrame implements Navigator {
 
     /** Creates the module the first time (lazy loading) and shows it with the CardLayout. */
     private void showModule(String key, String title) {
-        ModulePanel panel = cards.get(key);
+        ModuleForm panel = cards.get(key);
         if (panel == null) {
             panel = createModule(key);
             cards.put(key, panel);
@@ -533,49 +445,49 @@ public class FrmMain extends javax.swing.JFrame implements Navigator {
         lblModule.setText(title);
     }
 
-    private ModulePanel createModule(String key) {
+    private ModuleForm createModule(String key) {
         switch (key) {
             case "dashboard":
-                return new PnlDashboard(context, this);
+                return new FrmDashboard(context, this);
             case "clients":
-                return new PnlClients(context);
+                return new FrmClients(context);
             case "equipment":
-                return new PnlEquipment(context);
+                return new FrmEquipment(context);
             case "technicians":
-                return new PnlTechnicians(context);
+                return new FrmTechnicians(context);
             case "workOrders":
-                return new PnlWorkOrders(context);
+                return new FrmWorkOrders(context);
             case "schedules":
-                return new PnlMaintenanceSchedules(context);
+                return new FrmMaintenanceSchedules(context);
             case "tasks":
-                PnlMaintenanceTasks tasks = new PnlMaintenanceTasks(context);
+                FrmMaintenanceTasks tasks = new FrmMaintenanceTasks(context);
                 tasks.setOrderOpener(orderId -> {
                     open("workOrders");
-                    ((PnlWorkOrders) cards.get("workOrders")).openOrder(orderId);
+                    ((FrmWorkOrders) cards.get("workOrders")).openOrder(orderId);
                 });
                 return tasks;
             case "history":
-                return new PnlMaintenanceHistory(context);
+                return new FrmMaintenanceHistory(context);
             case "safety":
-                return new PnlSafetyRegulations(context);
+                return new FrmSafetyRegulations(context);
             case "parts":
-                return new PnlParts(context);
+                return new FrmParts(context);
             case "alerts":
-                return new PnlAlerts(context);
+                return new FrmAlerts(context);
             case "catalog":
-                return new PnlServiceCatalog(context);
+                return new FrmServiceCatalog(context);
             case "billing":
-                return new PnlBilling(context);
+                return new FrmBilling(context);
             case "reports":
-                return new PnlReports(context);
+                return new FrmReports(context);
             case "users":
-                return new PnlUsers(context);
+                return new FrmUsers(context);
             case "roles":
-                return new PnlRolesPermissions(context);
+                return new FrmRolesPermissions(context);
             case "connection":
-                return new PnlConnectionStatus(context);
+                return new FrmConnectionStatus(context);
             case "manual":
-                return new PnlHelp(context);
+                return new FrmHelp(context);
             default:
                 throw new IllegalArgumentException("Módulo desconocido: " + key);
         }
@@ -637,10 +549,34 @@ public class FrmMain extends javax.swing.JFrame implements Navigator {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         pnlHeader = new javax.swing.JPanel();
+        pnlHeaderLeft = new javax.swing.JPanel();
+        lblLogo = new javax.swing.JLabel();
+        pnlHeaderTitles = new javax.swing.JPanel();
+        lblSystemName = new javax.swing.JLabel();
+        lblModule = new javax.swing.JLabel();
+        pnlHeaderUser = new javax.swing.JPanel();
+        lblUser = new javax.swing.JLabel();
+        lblRole = new javax.swing.JLabel();
         pnlContent = new javax.swing.JPanel();
+        pnlLoading = new javax.swing.JPanel();
+        pnlLoadingBox = new javax.swing.JPanel();
+        lblLoading = new javax.swing.JLabel();
+        prbLoading = new javax.swing.JProgressBar();
+        pnlError = new javax.swing.JPanel();
+        pnlErrorBox = new javax.swing.JPanel();
+        lblErrorTitle = new javax.swing.JLabel();
+        lblErrorMessage = new javax.swing.JLabel();
+        pnlErrorButtons = new javax.swing.JPanel();
+        btnRetryConnection = new javax.swing.JButton();
+        btnErrorLogout = new javax.swing.JButton();
         pnlStatusBar = new javax.swing.JPanel();
+        lblStatus = new javax.swing.JLabel();
+        pnlStatusRight = new javax.swing.JPanel();
+        lblConnection = new javax.swing.JLabel();
+        lblDate = new javax.swing.JLabel();
         mnbMain = new javax.swing.JMenuBar();
         mnuFile = new javax.swing.JMenu();
         mniLogout = new javax.swing.JMenuItem();
@@ -700,192 +636,387 @@ public class FrmMain extends javax.swing.JFrame implements Navigator {
             }
         });
 
+        pnlHeader.setBackground(new java.awt.Color(15, 31, 54));
+        pnlHeader.setBorder(javax.swing.BorderFactory.createEmptyBorder(6, 14, 6, 16));
         pnlHeader.setLayout(new java.awt.BorderLayout());
+
+        pnlHeaderLeft.setOpaque(false);
+        pnlHeaderLeft.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 12, 0));
+
+        lblLogo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblLogo.setForeground(new java.awt.Color(245, 163, 1));
+        lblLogo.setText("EMMS");
+        pnlHeaderLeft.add(lblLogo);
+
+        pnlHeaderTitles.setOpaque(false);
+        pnlHeaderTitles.setLayout(new javax.swing.BoxLayout(pnlHeaderTitles, javax.swing.BoxLayout.Y_AXIS));
+
+        lblSystemName.setForeground(new java.awt.Color(183, 196, 218));
+        lblSystemName.setText("Sistema de Gestión de Mantenimiento Electromecánico");
+        pnlHeaderTitles.add(lblSystemName);
+
+        lblModule.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblModule.setForeground(new java.awt.Color(242, 245, 250));
+        lblModule.setText("Inicio");
+        pnlHeaderTitles.add(lblModule);
+
+        pnlHeaderLeft.add(pnlHeaderTitles);
+
+        pnlHeader.add(pnlHeaderLeft, java.awt.BorderLayout.LINE_START);
+
+        pnlHeaderUser.setOpaque(false);
+        pnlHeaderUser.setLayout(new javax.swing.BoxLayout(pnlHeaderUser, javax.swing.BoxLayout.Y_AXIS));
+
+        lblUser.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblUser.setForeground(new java.awt.Color(242, 245, 250));
+        lblUser.setText("Usuario");
+        lblUser.setAlignmentX(1.0F);
+        pnlHeaderUser.add(lblUser);
+
+        lblRole.setForeground(new java.awt.Color(245, 163, 1));
+        lblRole.setText("Rol:");
+        lblRole.setAlignmentX(1.0F);
+        pnlHeaderUser.add(lblRole);
+
+        pnlHeader.add(pnlHeaderUser, java.awt.BorderLayout.LINE_END);
+
         getContentPane().add(pnlHeader, java.awt.BorderLayout.PAGE_START);
 
+        pnlContent.setBackground(new java.awt.Color(243, 245, 248));
         pnlContent.setLayout(new java.awt.CardLayout());
+
+        pnlLoading.setBackground(new java.awt.Color(243, 245, 248));
+        pnlLoading.setLayout(new java.awt.GridBagLayout());
+
+        pnlLoadingBox.setOpaque(false);
+        pnlLoadingBox.setLayout(new java.awt.BorderLayout(0, 10));
+
+        lblLoading.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblLoading.setForeground(new java.awt.Color(15, 31, 54));
+        lblLoading.setText("Cargando información desde MongoDB Atlas...");
+        lblLoading.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        pnlLoadingBox.add(lblLoading, java.awt.BorderLayout.PAGE_START);
+
+        prbLoading.setIndeterminate(true);
+        prbLoading.setPreferredSize(new java.awt.Dimension(320, 8));
+        pnlLoadingBox.add(prbLoading, java.awt.BorderLayout.CENTER);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        pnlLoading.add(pnlLoadingBox, gridBagConstraints);
+
+        pnlContent.add(pnlLoading, "loading");
+
+        pnlError.setBackground(new java.awt.Color(243, 245, 248));
+        pnlError.setLayout(new java.awt.GridBagLayout());
+
+        pnlErrorBox.setBackground(new java.awt.Color(255, 255, 255));
+        pnlErrorBox.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 226, 234)), javax.swing.BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        pnlErrorBox.setPreferredSize(new java.awt.Dimension(620, 260));
+        pnlErrorBox.setLayout(new java.awt.BorderLayout(0, 8));
+
+        lblErrorTitle.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblErrorTitle.setForeground(new java.awt.Color(15, 31, 54));
+        lblErrorTitle.setText("No se pudo conectar con MongoDB Atlas");
+        lblErrorTitle.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 6, 0));
+        pnlErrorBox.add(lblErrorTitle, java.awt.BorderLayout.PAGE_START);
+
+        lblErrorMessage.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblErrorMessage.setText(" ");
+        lblErrorMessage.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        pnlErrorBox.add(lblErrorMessage, java.awt.BorderLayout.CENTER);
+
+        pnlErrorButtons.setOpaque(false);
+        pnlErrorButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 6, 0));
+
+        btnRetryConnection.setBackground(new java.awt.Color(31, 95, 174));
+        btnRetryConnection.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnRetryConnection.setForeground(new java.awt.Color(255, 255, 255));
+        btnRetryConnection.setText("Reintentar conexión");
+        btnRetryConnection.setBorder(javax.swing.BorderFactory.createEmptyBorder(7, 14, 7, 14));
+        btnRetryConnection.setBorderPainted(false);
+        btnRetryConnection.setContentAreaFilled(false);
+        btnRetryConnection.setFocusPainted(false);
+        btnRetryConnection.setOpaque(true);
+        btnRetryConnection.addActionListener(this::btnRetryConnectionActionPerformed);
+        pnlErrorButtons.add(btnRetryConnection);
+
+        btnErrorLogout.setBackground(new java.awt.Color(102, 112, 133));
+        btnErrorLogout.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnErrorLogout.setForeground(new java.awt.Color(255, 255, 255));
+        btnErrorLogout.setText("Cerrar sesión");
+        btnErrorLogout.setBorder(javax.swing.BorderFactory.createEmptyBorder(7, 14, 7, 14));
+        btnErrorLogout.setBorderPainted(false);
+        btnErrorLogout.setContentAreaFilled(false);
+        btnErrorLogout.setFocusPainted(false);
+        btnErrorLogout.setOpaque(true);
+        btnErrorLogout.addActionListener(this::btnErrorLogoutActionPerformed);
+        pnlErrorButtons.add(btnErrorLogout);
+
+        pnlErrorBox.add(pnlErrorButtons, java.awt.BorderLayout.PAGE_END);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        pnlError.add(pnlErrorBox, gridBagConstraints);
+
+        pnlContent.add(pnlError, "error");
+
         getContentPane().add(pnlContent, java.awt.BorderLayout.CENTER);
 
+        pnlStatusBar.setBackground(new java.awt.Color(255, 255, 255));
+        pnlStatusBar.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 14, 4, 14));
         pnlStatusBar.setLayout(new java.awt.BorderLayout());
+
+        lblStatus.setForeground(new java.awt.Color(91, 103, 120));
+        lblStatus.setText("Listo");
+        pnlStatusBar.add(lblStatus, java.awt.BorderLayout.LINE_START);
+
+        pnlStatusRight.setOpaque(false);
+        pnlStatusRight.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 0, 0));
+
+        lblConnection.setForeground(new java.awt.Color(91, 103, 120));
+        lblConnection.setText("MongoDB Atlas: conectando...");
+        pnlStatusRight.add(lblConnection);
+
+        lblDate.setForeground(new java.awt.Color(91, 103, 120));
+        lblDate.setText("   |   EMMS v0.4");
+        pnlStatusRight.add(lblDate);
+
+        pnlStatusBar.add(pnlStatusRight, java.awt.BorderLayout.LINE_END);
+
         getContentPane().add(pnlStatusBar, java.awt.BorderLayout.PAGE_END);
 
         mnuFile.setMnemonic('A');
         mnuFile.setText("Archivo");
+
         mniLogout.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniLogout.setMnemonic('C');
         mniLogout.setText("Cerrar sesión");
         mniLogout.addActionListener(this::mniLogoutActionPerformed);
+        mnuFile.add(mniLogout);
+        mnuFile.add(sep1);
+
         mniExit.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniExit.setMnemonic('S');
         mniExit.setText("Salir");
         mniExit.addActionListener(this::mniExitActionPerformed);
-        mnuFile.add(mniLogout);
-        mnuFile.add(sep1);
         mnuFile.add(mniExit);
+
+        mnbMain.add(mnuFile);
+
         mnuHome.setMnemonic('I');
         mnuHome.setText("Inicio");
+
         mniDashboard.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_1, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniDashboard.setMnemonic('P');
         mniDashboard.setText("Panel principal");
         mniDashboard.addActionListener(this::mniDashboardActionPerformed);
+        mnuHome.add(mniDashboard);
+
         mniSystemAlerts.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_A, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniSystemAlerts.setMnemonic('A');
         mniSystemAlerts.setText("Alertas del sistema");
         mniSystemAlerts.addActionListener(this::mniSystemAlertsActionPerformed);
-        mnuHome.add(mniDashboard);
         mnuHome.add(mniSystemAlerts);
+
+        mnbMain.add(mnuHome);
+
         mnuManagement.setMnemonic('G');
         mnuManagement.setText("Gestión");
+
         mniClients.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_2, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniClients.setMnemonic('C');
         mniClients.setText("Clientes");
         mniClients.addActionListener(this::mniClientsActionPerformed);
+        mnuManagement.add(mniClients);
+
         mniEquipment.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_3, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniEquipment.setMnemonic('E');
         mniEquipment.setText("Equipos electromecánicos");
         mniEquipment.addActionListener(this::mniEquipmentActionPerformed);
+        mnuManagement.add(mniEquipment);
+
         mniTechnicians.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_4, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniTechnicians.setMnemonic('T');
         mniTechnicians.setText("Técnicos");
         mniTechnicians.addActionListener(this::mniTechniciansActionPerformed);
-        mnuManagement.add(mniClients);
-        mnuManagement.add(mniEquipment);
         mnuManagement.add(mniTechnicians);
+
+        mnbMain.add(mnuManagement);
+
         mnuMaintenance.setMnemonic('M');
         mnuMaintenance.setText("Mantenimiento");
+
         mniWorkOrders.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_O, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniWorkOrders.setMnemonic('O');
         mniWorkOrders.setText("Órdenes de trabajo");
         mniWorkOrders.addActionListener(this::mniWorkOrdersActionPerformed);
+        mnuMaintenance.add(mniWorkOrders);
+
         mniSchedules.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_P, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniSchedules.setMnemonic('P');
         mniSchedules.setText("Programación de mantenimiento");
         mniSchedules.addActionListener(this::mniSchedulesActionPerformed);
+        mnuMaintenance.add(mniSchedules);
+
         mniTasks.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_T, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniTasks.setMnemonic('T');
         mniTasks.setText("Tareas de mantenimiento");
         mniTasks.addActionListener(this::mniTasksActionPerformed);
+        mnuMaintenance.add(mniTasks);
+        mnuMaintenance.add(sep2);
+
         mniHistory.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_H, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniHistory.setMnemonic('H');
         mniHistory.setText("Historial de mantenimiento");
         mniHistory.addActionListener(this::mniHistoryActionPerformed);
+        mnuMaintenance.add(mniHistory);
+
         mniSafety.setMnemonic('N');
         mniSafety.setText("Normas de seguridad");
         mniSafety.addActionListener(this::mniSafetyActionPerformed);
-        mnuMaintenance.add(mniWorkOrders);
-        mnuMaintenance.add(mniSchedules);
-        mnuMaintenance.add(mniTasks);
-        mnuMaintenance.add(sep2);
-        mnuMaintenance.add(mniHistory);
         mnuMaintenance.add(mniSafety);
+
+        mnbMain.add(mnuMaintenance);
+
         mnuInventory.setMnemonic('N');
         mnuInventory.setText("Inventario");
+
         mniParts.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_I, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniParts.setMnemonic('G');
         mniParts.setText("Gestión de repuestos");
         mniParts.addActionListener(this::mniPartsActionPerformed);
+        mnuInventory.add(mniParts);
+
         mniStock.setMnemonic('C');
         mniStock.setText("Control de existencias");
         mniStock.addActionListener(this::mniStockActionPerformed);
+        mnuInventory.add(mniStock);
+        mnuInventory.add(sep3);
+
         mniStockAlerts.setMnemonic('A');
         mniStockAlerts.setText("Alertas de stock");
         mniStockAlerts.addActionListener(this::mniStockAlertsActionPerformed);
-        mnuInventory.add(mniParts);
-        mnuInventory.add(mniStock);
-        mnuInventory.add(sep3);
         mnuInventory.add(mniStockAlerts);
+
+        mnbMain.add(mnuInventory);
+
         mnuBilling.setMnemonic('F');
         mnuBilling.setText("Facturación y costos");
+
         mniCatalog.setMnemonic('S');
         mniCatalog.setText("Catálogo de servicios");
         mniCatalog.addActionListener(this::mniCatalogActionPerformed);
+        mnuBilling.add(mniCatalog);
+        mnuBilling.add(sep4);
+
         mniQuotes.setMnemonic('O');
         mniQuotes.setText("Cotizaciones");
         mniQuotes.addActionListener(this::mniQuotesActionPerformed);
+        mnuBilling.add(mniQuotes);
+
         mniVouchers.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_B, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniVouchers.setMnemonic('G');
         mniVouchers.setText("Generación de comprobantes");
         mniVouchers.addActionListener(this::mniVouchersActionPerformed);
+        mnuBilling.add(mniVouchers);
+
         mniVoucherHistory.setMnemonic('H');
         mniVoucherHistory.setText("Historial de comprobantes");
         mniVoucherHistory.addActionListener(this::mniVoucherHistoryActionPerformed);
-        mnuBilling.add(mniCatalog);
-        mnuBilling.add(sep4);
-        mnuBilling.add(mniQuotes);
-        mnuBilling.add(mniVouchers);
         mnuBilling.add(mniVoucherHistory);
+
+        mnbMain.add(mnuBilling);
+
         mnuReports.setMnemonic('R');
         mnuReports.setText("Reportes");
+
         mnuOperationalReports.setMnemonic('O');
         mnuOperationalReports.setText("Reportes operativos");
+
         mniReportClients.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_R, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniReportClients.setMnemonic('C');
         mniReportClients.setText("Reporte de clientes");
         mniReportClients.addActionListener(this::mniReportClientsActionPerformed);
+        mnuOperationalReports.add(mniReportClients);
+
         mniReportEquipment.setMnemonic('E');
         mniReportEquipment.setText("Reporte de equipos");
         mniReportEquipment.addActionListener(this::mniReportEquipmentActionPerformed);
+        mnuOperationalReports.add(mniReportEquipment);
+
         mniReportOrders.setMnemonic('O');
         mniReportOrders.setText("Reporte de órdenes de trabajo");
         mniReportOrders.addActionListener(this::mniReportOrdersActionPerformed);
+        mnuOperationalReports.add(mniReportOrders);
+
         mniReportMaintenance.setMnemonic('M');
         mniReportMaintenance.setText("Reporte de mantenimiento");
         mniReportMaintenance.addActionListener(this::mniReportMaintenanceActionPerformed);
+        mnuOperationalReports.add(mniReportMaintenance);
+
         mniReportInventory.setMnemonic('I');
         mniReportInventory.setText("Reporte de inventario");
         mniReportInventory.addActionListener(this::mniReportInventoryActionPerformed);
-        mnuOperationalReports.add(mniReportClients);
-        mnuOperationalReports.add(mniReportEquipment);
-        mnuOperationalReports.add(mniReportOrders);
-        mnuOperationalReports.add(mniReportMaintenance);
         mnuOperationalReports.add(mniReportInventory);
+
+        mnuReports.add(mnuOperationalReports);
+
         mnuFinancialReports.setMnemonic('F');
         mnuFinancialReports.setText("Reportes financieros");
+
         mniReportFinancial.setMnemonic('F');
         mniReportFinancial.setText("Reporte financiero");
         mniReportFinancial.addActionListener(this::mniReportFinancialActionPerformed);
+        mnuFinancialReports.add(mniReportFinancial);
+
         mniReportClientAnalysis.setMnemonic('A');
         mniReportClientAnalysis.setText("Análisis de clientes");
         mniReportClientAnalysis.addActionListener(this::mniReportClientAnalysisActionPerformed);
-        mnuFinancialReports.add(mniReportFinancial);
         mnuFinancialReports.add(mniReportClientAnalysis);
-        mnuReports.add(mnuOperationalReports);
+
         mnuReports.add(mnuFinancialReports);
+
+        mnbMain.add(mnuReports);
+
         mnuAdmin.setMnemonic('D');
         mnuAdmin.setText("Administración");
+
         mniUsers.setMnemonic('U');
         mniUsers.setText("Gestión de usuarios");
         mniUsers.addActionListener(this::mniUsersActionPerformed);
+        mnuAdmin.add(mniUsers);
+
         mniRoles.setMnemonic('R');
         mniRoles.setText("Roles y permisos");
         mniRoles.addActionListener(this::mniRolesActionPerformed);
+        mnuAdmin.add(mniRoles);
+        mnuAdmin.add(sep5);
+
         mniConnection.setMnemonic('E');
         mniConnection.setText("Estado de conexión a MongoDB Atlas");
         mniConnection.addActionListener(this::mniConnectionActionPerformed);
-        mnuAdmin.add(mniUsers);
-        mnuAdmin.add(mniRoles);
-        mnuAdmin.add(sep5);
         mnuAdmin.add(mniConnection);
+
+        mnbMain.add(mnuAdmin);
+
         mnuHelp.setMnemonic('Y');
         mnuHelp.setText("Ayuda");
+
         mniManual.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F1, 0));
         mniManual.setMnemonic('M');
         mniManual.setText("Manual de usuario");
         mniManual.addActionListener(this::mniManualActionPerformed);
+        mnuHelp.add(mniManual);
+        mnuHelp.add(sep6);
+
         mniAbout.setMnemonic('A');
         mniAbout.setText("Acerca de EMMS");
         mniAbout.addActionListener(this::mniAboutActionPerformed);
-        mnuHelp.add(mniManual);
-        mnuHelp.add(sep6);
         mnuHelp.add(mniAbout);
-        mnbMain.add(mnuFile);
-        mnbMain.add(mnuHome);
-        mnbMain.add(mnuManagement);
-        mnbMain.add(mnuMaintenance);
-        mnbMain.add(mnuInventory);
-        mnbMain.add(mnuBilling);
-        mnbMain.add(mnuReports);
-        mnbMain.add(mnuAdmin);
+
         mnbMain.add(mnuHelp);
 
         setJMenuBar(mnbMain);
@@ -1021,7 +1152,28 @@ public class FrmMain extends javax.swing.JFrame implements Navigator {
         handleMenu("exit");
     }//GEN-LAST:event_formWindowClosing
 
+    private void btnRetryConnectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRetryConnectionActionPerformed
+        loadDataFromAtlas();
+    }//GEN-LAST:event_btnRetryConnectionActionPerformed
+
+    private void btnErrorLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnErrorLogoutActionPerformed
+        handleMenu("logout");
+    }//GEN-LAST:event_btnErrorLogoutActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnErrorLogout;
+    private javax.swing.JButton btnRetryConnection;
+    private javax.swing.JLabel lblConnection;
+    private javax.swing.JLabel lblDate;
+    private javax.swing.JLabel lblErrorMessage;
+    private javax.swing.JLabel lblErrorTitle;
+    private javax.swing.JLabel lblLoading;
+    private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblModule;
+    private javax.swing.JLabel lblRole;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblSystemName;
+    private javax.swing.JLabel lblUser;
     private javax.swing.JMenuBar mnbMain;
     private javax.swing.JMenuItem mniAbout;
     private javax.swing.JMenuItem mniCatalog;
@@ -1066,8 +1218,18 @@ public class FrmMain extends javax.swing.JFrame implements Navigator {
     private javax.swing.JMenu mnuOperationalReports;
     private javax.swing.JMenu mnuReports;
     private javax.swing.JPanel pnlContent;
+    private javax.swing.JPanel pnlError;
+    private javax.swing.JPanel pnlErrorBox;
+    private javax.swing.JPanel pnlErrorButtons;
     private javax.swing.JPanel pnlHeader;
+    private javax.swing.JPanel pnlHeaderLeft;
+    private javax.swing.JPanel pnlHeaderTitles;
+    private javax.swing.JPanel pnlHeaderUser;
+    private javax.swing.JPanel pnlLoading;
+    private javax.swing.JPanel pnlLoadingBox;
     private javax.swing.JPanel pnlStatusBar;
+    private javax.swing.JPanel pnlStatusRight;
+    private javax.swing.JProgressBar prbLoading;
     private javax.swing.JPopupMenu.Separator sep1;
     private javax.swing.JPopupMenu.Separator sep2;
     private javax.swing.JPopupMenu.Separator sep3;

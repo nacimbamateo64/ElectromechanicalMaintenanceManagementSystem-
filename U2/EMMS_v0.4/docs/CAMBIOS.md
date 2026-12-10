@@ -51,3 +51,26 @@ clases de consola (`MaintenanceMenu`, `*Actions`), datos de `data/` y `mongodb/`
   `testdata/` actualizados a los textos en español que ya usaba el código.
 * `README.md`, `DEFENSA.md`, `docs/Manual_Usuario_EMMS.pdf/.docx`, `docs/RESULTADOS_PRUEBAS.md`,
   `docs/ejemplos_pdf/`.
+
+## Formularios del diseñador de NetBeans (FRM EMMS_v0.4)
+
+Las pantallas que antes se construían por código (`Pnl*.java`, `AbstractCrudPanel`, `ModulePanel`)
+ahora son formularios del editor visual de NetBeans (`.java` + `.form`), con el mismo aspecto y el
+mismo funcionamiento:
+
+| Antes | Ahora |
+|---|---|
+| `PnlDashboard`, `PnlClients`, `PnlEquipment`, `PnlTechnicians`, `PnlWorkOrders`, `PnlMaintenanceSchedules`, `PnlMaintenanceTasks`, `PnlMaintenanceHistory`, `PnlSafetyRegulations`, `PnlParts`, `PnlAlerts`, `PnlServiceCatalog`, `PnlBilling`, `PnlReports`, `PnlUsers`, `PnlRolesPermissions`, `PnlConnectionStatus`, `PnlHelp` | `FrmDashboard`, `FrmClients`, `FrmEquipment`, `FrmTechnicians`, `FrmWorkOrders`, `FrmMaintenanceSchedules`, `FrmMaintenanceTasks`, `FrmMaintenanceHistory`, `FrmSafetyRegulations`, `FrmParts`, `FrmAlerts`, `FrmServiceCatalog`, `FrmBilling`, `FrmReports`, `FrmUsers`, `FrmRolesPermissions`, `FrmConnectionStatus`, `FrmHelp` (cada uno con su `.form`) |
+| `ModulePanel` / `AbstractCrudPanel` | `ModuleForm` (contexto de sesión, mensajes, tareas en segundo plano y ayudas de tabla) |
+| Encabezado, barra de estado y tarjetas "Cargando" / "Sin conexión" de `FrmMain` creados por código | Diseñados en `FrmMain.form` |
+
+* Nombres de componentes: `lbl` (JLabel), `txt` (JTextField), `txa` (JTextArea), `pwd` (JPasswordField),
+  `cmb` (JComboBox), `chk` (JCheckBox), `spn` (JSpinner), `btn` (JButton), `tbl` (JTable),
+  `scr` (JScrollPane), `pnl` (JPanel), `spl` (JSplitPane), `tab` (JTabbedPane), `prb` (JProgressBar),
+  `edp` (JEditorPane).
+* Los eventos generados por el diseñador (`btnSaveActionPerformed`…) solo llaman a un método
+  (`saveClient()`…); la lógica está en esos métodos.
+* `UiKit` agrega `styleButton`, `prepareTable`, `replaceModel`, `styleFormScroll` y `addMatteBorder`
+  para dar a los componentes del diseñador el mismo estilo (colores al pasar el mouse, tablas con
+  franjas, estados en color). `ScrollablePanel` agrega un constructor sin parámetros.
+* `FrmClient` (ventana antigua, no se usa en el menú), `FrmLogin` y `FrmSplash` no cambian.

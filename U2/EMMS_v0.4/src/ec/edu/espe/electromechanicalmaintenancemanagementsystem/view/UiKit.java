@@ -50,6 +50,15 @@ public final class UiKit {
 
     public static JButton button(String text, Kind kind) {
         JButton button = new JButton(text);
+        styleButton(button, kind);
+        return button;
+    }
+
+    /**
+     * Gives a button designed in a form (NetBeans GUI builder) the EMMS look: colour of its
+     * meaning, hand cursor, darker colour on hover and a soft colour when disabled.
+     */
+    public static void styleButton(JButton button, Kind kind) {
         Color base = kind.color;
         Color hover = base.darker();
         button.setFont(Theme.FONT_UI_BOLD);
@@ -76,7 +85,7 @@ public final class UiKit {
         });
         button.addPropertyChangeListener("enabled", event ->
                 button.setBackground(button.isEnabled() ? base : disabled(base)));
-        return button;
+        button.setBackground(button.isEnabled() ? base : disabled(base));
     }
 
     private static Color disabled(Color color) {
@@ -159,6 +168,29 @@ public final class UiKit {
     /** JTable with the EMMS style: striped rows, light header, sorting by clicking the header. */
     public static JTable table(DefaultTableModel model) {
         JTable table = new JTable(model);
+        styleTable(table, model);
+        return table;
+    }
+
+    /**
+     * Prepares a JTable designed in a form: keeps the column titles written in the designer,
+     * makes the cells read-only, applies the EMMS style and returns the model to fill.
+     */
+    public static DefaultTableModel prepareTable(JTable table) {
+        String[] columns = new String[table.getModel().getColumnCount()];
+        for (int i = 0; i < columns.length; i++) {
+            columns[i] = table.getModel().getColumnName(i);
+        }
+        DefaultTableModel model = readOnlyModel(columns);
+        table.setModel(model);
+        styleTable(table, model);
+        if (table.getParent() instanceof javax.swing.JViewport viewport) {
+            viewport.setBackground(Theme.SURFACE);
+        }
+        return model;
+    }
+
+    private static void styleTable(JTable table, DefaultTableModel model) {
         table.setFont(Theme.FONT_UI);
         table.setRowHeight(28);
         table.setForeground(Theme.TEXT);
@@ -178,7 +210,28 @@ public final class UiKit {
         table.setDefaultRenderer(Object.class, new StripedRenderer(SwingConstants.LEFT));
         table.setDefaultRenderer(Integer.class, new StripedRenderer(SwingConstants.RIGHT));
         table.setDefaultRenderer(Long.class, new StripedRenderer(SwingConstants.RIGHT));
-        return table;
+    }
+
+    /** Puts a new read-only model with other columns in a table (reports change their columns). */
+    public static DefaultTableModel replaceModel(JTable table, String... columns) {
+        DefaultTableModel model = readOnlyModel(columns);
+        table.setModel(model);
+        table.setRowSorter(new TableRowSorter<>(model));
+        return model;
+    }
+
+    /** Scroll pane of a side form: vertical scrolling only, transparent, smooth wheel. */
+    public static void styleFormScroll(JScrollPane scroll) {
+        scroll.getVerticalScrollBar().setUnitIncrement(16);
+        scroll.getViewport().setOpaque(false);
+    }
+
+    /** Line on one side of a panel (header separators and accent of the indicators). */
+    public static void addMatteBorder(JComponent component, int top, int left, int bottom, int right, Color color,
+            boolean outside) {
+        Border matte = BorderFactory.createMatteBorder(top, left, bottom, right, color);
+        component.setBorder(outside ? BorderFactory.createCompoundBorder(matte, component.getBorder())
+                : BorderFactory.createCompoundBorder(component.getBorder(), matte));
     }
 
     public static JScrollPane scroll(Component view) {

@@ -85,7 +85,7 @@ Modo consola original: ejecutar la clase principal con el argumento `--console` 
 src/ec/edu/espe/electromechanicalmaintenancemanagementsystem/
 ├── model/       Entidades, reglas de negocio, cálculos, persistencia (MongoDB, JSON), PDF
 ├── controller/  Coordinación vista-modelo, permisos por rol, validaciones, CRUD
-├── view/        FrmSplash, FrmLogin, FrmMain (JMenuBar + CardLayout) y paneles Pnl*
+├── view/        FrmSplash, FrmLogin, FrmMain (JMenuBar + CardLayout) y los módulos Frm* (diseñador de NetBeans)
 └── resources/   logo_emms.png
 test/            Pruebas JUnit 4 (modelo y controladores)
 docs/            Manual de usuario (PDF y DOCX), resultados de pruebas, cambios, PDF de ejemplo
