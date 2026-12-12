@@ -1,0 +1,23 @@
+[
+  {
+    "_id": 1,
+    "regulationId": 1,
+    "title": "Lockout/Tagout",
+    "description": "Disconnect and lock the power source before touching any equipment.",
+    "riskLevel": "High"
+  },
+  {
+    "_id": 2,
+    "regulationId": 2,
+    "title": "Personal protective equipment",
+    "description": "Use insulated gloves, safety glasses and safety boots during the work.",
+    "riskLevel": "Medium"
+  },
+  {
+    "_id": 3,
+    "regulationId": 3,
+    "title": "Moving parts guard",
+    "description": "Keep guards in place and verify that rotating parts have fully stopped.",
+    "riskLevel": "Medium"
+  }
+]

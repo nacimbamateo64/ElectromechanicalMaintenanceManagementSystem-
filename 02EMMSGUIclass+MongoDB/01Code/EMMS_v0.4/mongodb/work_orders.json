@@ -1,0 +1,192 @@
+[
+  {
+    "_id": 1,
+    "workOrderId": 1,
+    "description": "Preventive maintenance, inspection of electrical connections, cleaning, and lubrication of moving parts.",
+    "priority": "High",
+    "status": "Closed",
+    "creationDate": {
+      "$date": "2026-10-20T00:00:00Z"
+    },
+    "price": {
+      "$numberDecimal": "0.00"
+    },
+    "clientId": null,
+    "equipmentId": null,
+    "serviceId": null,
+    "serviceName": null,
+    "serviceCategory": null,
+    "technicianId": 1
+  },
+  {
+    "_id": 2,
+    "workOrderId": 2,
+    "description": "Inspection and preventive maintenance of the water pump, including checking motor performance and water flow.",
+    "priority": "Medium",
+    "status": "In progress",
+    "creationDate": {
+      "$date": "2026-10-21T00:00:00Z"
+    },
+    "price": {
+      "$numberDecimal": "0.00"
+    },
+    "clientId": null,
+    "equipmentId": null,
+    "serviceId": null,
+    "serviceName": null,
+    "serviceCategory": null,
+    "technicianId": null
+  },
+  {
+    "_id": 3,
+    "workOrderId": 3,
+    "description": "Compressor oil change and pressure valve inspection.",
+    "priority": "Low",
+    "status": "Closed",
+    "creationDate": {
+      "$date": "2026-10-22T00:00:00Z"
+    },
+    "price": {
+      "$numberDecimal": "0.00"
+    },
+    "clientId": null,
+    "equipmentId": null,
+    "serviceId": null,
+    "serviceName": null,
+    "serviceCategory": null,
+    "technicianId": null
+  },
+  {
+    "_id": 4,
+    "workOrderId": 4,
+    "description": "Generator load test and fuel system check.",
+    "priority": "High",
+    "status": "Closed",
+    "creationDate": {
+      "$date": "2026-10-23T00:00:00Z"
+    },
+    "price": {
+      "$numberDecimal": "0.00"
+    },
+    "clientId": null,
+    "equipmentId": null,
+    "serviceId": null,
+    "serviceName": null,
+    "serviceCategory": null,
+    "technicianId": null
+  },
+  {
+    "_id": 5,
+    "workOrderId": 5,
+    "description": "Transformer insulation test and thermal inspection.",
+    "priority": "High",
+    "status": "In progress",
+    "creationDate": {
+      "$date": "2026-10-24T00:00:00Z"
+    },
+    "price": {
+      "$numberDecimal": "0.00"
+    },
+    "clientId": null,
+    "equipmentId": null,
+    "serviceId": null,
+    "serviceName": null,
+    "serviceCategory": null,
+    "technicianId": null
+  },
+  {
+    "_id": 6,
+    "workOrderId": 6,
+    "description": "Conveyor belt tension adjustment and roller replacement.",
+    "priority": "Medium",
+    "status": "Closed",
+    "creationDate": {
+      "$date": "2026-10-25T00:00:00Z"
+    },
+    "price": {
+      "$numberDecimal": "0.00"
+    },
+    "clientId": null,
+    "equipmentId": null,
+    "serviceId": null,
+    "serviceName": null,
+    "serviceCategory": null,
+    "technicianId": null
+  },
+  {
+    "_id": 7,
+    "workOrderId": 7,
+    "description": "Hydraulic press seal replacement and pressure test.",
+    "priority": "High",
+    "status": "In progress",
+    "creationDate": {
+      "$date": "2026-10-26T00:00:00Z"
+    },
+    "price": {
+      "$numberDecimal": "0.00"
+    },
+    "clientId": null,
+    "equipmentId": null,
+    "serviceId": null,
+    "serviceName": null,
+    "serviceCategory": null,
+    "technicianId": null
+  },
+  {
+    "_id": 8,
+    "workOrderId": 8,
+    "description": "Chiller refrigerant level check and coil cleaning.",
+    "priority": "Medium",
+    "status": "Closed",
+    "creationDate": {
+      "$date": "2026-10-27T00:00:00Z"
+    },
+    "price": {
+      "$numberDecimal": "0.00"
+    },
+    "clientId": null,
+    "equipmentId": null,
+    "serviceId": null,
+    "serviceName": null,
+    "serviceCategory": null,
+    "technicianId": null
+  },
+  {
+    "_id": 9,
+    "workOrderId": 9,
+    "description": "Elevator motor brake inspection and lubrication.",
+    "priority": "High",
+    "status": "Closed",
+    "creationDate": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "price": {
+      "$numberDecimal": "0.00"
+    },
+    "clientId": null,
+    "equipmentId": null,
+    "serviceId": null,
+    "serviceName": null,
+    "serviceCategory": null,
+    "technicianId": null
+  },
+  {
+    "_id": 10,
+    "workOrderId": 10,
+    "description": "Ventilation fan bearing replacement and balancing.",
+    "priority": "Low",
+    "status": "In progress",
+    "creationDate": {
+      "$date": "2026-10-29T00:00:00Z"
+    },
+    "price": {
+      "$numberDecimal": "0.00"
+    },
+    "clientId": null,
+    "equipmentId": null,
+    "serviceId": null,
+    "serviceName": null,
+    "serviceCategory": null,
+    "technicianId": null
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "_id": 1,
+    "_class": "Technician",
+    "parentClass": "Person",
+    "technicianId": 1,
+    "role": "Technician",
+    "name": "Marcpo",
+    "expertise": "Ingenirer",
+    "availabilityStatus": true,
+    "reviewedHistoryIds": [
+      1,
+      2
+    ]
+  }
+]
