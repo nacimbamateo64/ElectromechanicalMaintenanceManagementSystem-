@@ -1,0 +1,16 @@
+LIBRERIAS DEL PROYECTO EMMS v0.5
+================================
+
+Todas las librerias ya estan en esta carpeta y declaradas en nbproject/project.properties:
+
+  mongodb-driver-sync-5.13.0.jar   Driver de MongoDB (API sincrona)
+  mongodb-driver-core-5.13.0.jar   Driver de MongoDB (nucleo)
+  bson-5.13.0.jar                  Documentos BSON
+  pdfbox-1.8.16.jar                Generacion de PDF (Apache PDFBox)
+  fontbox-1.8.16.jar               Fuentes de PDFBox
+  commons-logging-1.3.0.jar        Dependencia de PDFBox
+
+Los scripts build_installer.bat / build_installer.sh copian estos .jar dentro del instalador
+y de la version portable.
+
+Para las pruebas, NetBeans usa sus librerias estandar "JUnit 4" y "Hamcrest".

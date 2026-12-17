@@ -1,0 +1,22 @@
+[
+  {
+    "_id": 1,
+    "reportId": 1,
+    "reportType": "Work order",
+    "generatedDate": {
+      "$date": "2026-10-27T00:00:00Z"
+    },
+    "dataContent": "Preventive maintenance, inspection of electrical connections, cleaning, and lubrication of moving parts. - Closed",
+    "workOrderId": 1
+  },
+  {
+    "_id": 2,
+    "reportId": 2,
+    "reportType": "Work order",
+    "generatedDate": {
+      "$date": "2026-10-27T00:00:00Z"
+    },
+    "dataContent": "Inspection and preventive maintenance of the water pump, including checking motor performance, inspecting pipes and connections, and verifying water flow. - Closed",
+    "workOrderId": null
+  }
+]

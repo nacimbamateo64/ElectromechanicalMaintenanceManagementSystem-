@@ -1,0 +1,11 @@
+case;name;timesRequested;expLastId;expDescription;expStatus
+1;Pump;1;1;Mantenimiento de Pump;Pending
+2;Motor;2;2;Mantenimiento de Motor;Pending
+3;Boiler;3;3;Mantenimiento de Boiler;Pending
+4;Crane;1;1;Mantenimiento de Crane;Pending
+5;Fan;4;4;Mantenimiento de Fan;Pending
+6;Generator;2;2;Mantenimiento de Generator;Pending
+7;Lathe;5;5;Mantenimiento de Lathe;Pending
+8;Valve;1;1;Mantenimiento de Valve;Pending
+9;Chiller;3;3;Mantenimiento de Chiller;Pending
+10;Press;2;2;Mantenimiento de Press;Pending

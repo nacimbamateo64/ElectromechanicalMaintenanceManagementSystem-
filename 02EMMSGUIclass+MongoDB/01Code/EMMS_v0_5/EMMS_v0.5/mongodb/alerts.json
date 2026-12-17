@@ -1,0 +1,26 @@
+[
+  {
+    "_id": 1,
+    "workOrderId": 2,
+    "alertId": 1,
+    "message": "Water pump vibration above normal level",
+    "severity": "High",
+    "isResolved": false
+  },
+  {
+    "_id": 2,
+    "workOrderId": 5,
+    "alertId": 2,
+    "message": "Transformer temperature approaching limit",
+    "severity": "High",
+    "isResolved": false
+  },
+  {
+    "_id": 3,
+    "workOrderId": 4,
+    "alertId": 3,
+    "message": "Generator fuel level low",
+    "severity": "Low",
+    "isResolved": true
+  }
+]
