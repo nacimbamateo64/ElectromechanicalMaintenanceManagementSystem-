@@ -1,0 +1,198 @@
+[
+  {
+    "_id": 1,
+    "_class": "CorrectiveService",
+    "parentClass": "MaintenanceService",
+    "serviceId": 1,
+    "serviceName": "Run motor / motor rewinding (small motor)",
+    "category": "Corrective",
+    "defaultPriority": "medium",
+    "taskType": "Corrective",
+    "requiresImmediateAttention": false,
+    "priceUSD": {
+      "$numberDecimal": "85.00"
+    }
+  },
+  {
+    "_id": 2,
+    "_class": "DiagnosticService",
+    "parentClass": "MaintenanceService",
+    "serviceId": 2,
+    "serviceName": "Motor inspection and diagnosis",
+    "category": "Diagnostic",
+    "defaultPriority": "medium",
+    "taskType": "Inspection",
+    "requiresImmediateAttention": false,
+    "priceUSD": {
+      "$numberDecimal": "25.00"
+    }
+  },
+  {
+    "_id": 3,
+    "_class": "PreventiveService",
+    "parentClass": "MaintenanceService",
+    "serviceId": 3,
+    "serviceName": "Preventive maintenance of electric motor",
+    "category": "Preventive",
+    "defaultPriority": "low",
+    "taskType": "Preventive",
+    "requiresImmediateAttention": false,
+    "priceUSD": {
+      "$numberDecimal": "45.00"
+    }
+  },
+  {
+    "_id": 4,
+    "_class": "CorrectiveService",
+    "parentClass": "MaintenanceService",
+    "serviceId": 4,
+    "serviceName": "Bearing replacement",
+    "category": "Corrective",
+    "defaultPriority": "medium",
+    "taskType": "Corrective",
+    "requiresImmediateAttention": false,
+    "priceUSD": {
+      "$numberDecimal": "55.00"
+    }
+  },
+  {
+    "_id": 5,
+    "_class": "CorrectiveService",
+    "parentClass": "MaintenanceService",
+    "serviceId": 5,
+    "serviceName": "Electrical wiring repair",
+    "category": "Corrective",
+    "defaultPriority": "medium",
+    "taskType": "Corrective",
+    "requiresImmediateAttention": false,
+    "priceUSD": {
+      "$numberDecimal": "40.00"
+    }
+  },
+  {
+    "_id": 6,
+    "_class": "CorrectiveService",
+    "parentClass": "MaintenanceService",
+    "serviceId": 6,
+    "serviceName": "Pump repair and maintenance",
+    "category": "Corrective",
+    "defaultPriority": "medium",
+    "taskType": "Corrective",
+    "requiresImmediateAttention": false,
+    "priceUSD": {
+      "$numberDecimal": "65.00"
+    }
+  },
+  {
+    "_id": 7,
+    "_class": "PreventiveService",
+    "parentClass": "MaintenanceService",
+    "serviceId": 7,
+    "serviceName": "Industrial fan maintenance",
+    "category": "Preventive",
+    "defaultPriority": "low",
+    "taskType": "Preventive",
+    "requiresImmediateAttention": false,
+    "priceUSD": {
+      "$numberDecimal": "50.00"
+    }
+  },
+  {
+    "_id": 8,
+    "_class": "DiagnosticService",
+    "parentClass": "MaintenanceService",
+    "serviceId": 8,
+    "serviceName": "Control panel inspection",
+    "category": "Diagnostic",
+    "defaultPriority": "medium",
+    "taskType": "Inspection",
+    "requiresImmediateAttention": false,
+    "priceUSD": {
+      "$numberDecimal": "35.00"
+    }
+  },
+  {
+    "_id": 9,
+    "_class": "CorrectiveService",
+    "parentClass": "MaintenanceService",
+    "serviceId": 9,
+    "serviceName": "Contactor or relay replacement (labor)",
+    "category": "Corrective",
+    "defaultPriority": "medium",
+    "taskType": "Corrective",
+    "requiresImmediateAttention": false,
+    "priceUSD": {
+      "$numberDecimal": "30.00"
+    }
+  },
+  {
+    "_id": 10,
+    "_class": "PreventiveService",
+    "parentClass": "MaintenanceService",
+    "serviceId": 10,
+    "serviceName": "Generator maintenance",
+    "category": "Preventive",
+    "defaultPriority": "low",
+    "taskType": "Preventive",
+    "requiresImmediateAttention": false,
+    "priceUSD": {
+      "$numberDecimal": "90.00"
+    }
+  },
+  {
+    "_id": 11,
+    "_class": "DiagnosticService",
+    "parentClass": "MaintenanceService",
+    "serviceId": 11,
+    "serviceName": "Alignment and vibration inspection",
+    "category": "Diagnostic",
+    "defaultPriority": "medium",
+    "taskType": "Inspection",
+    "requiresImmediateAttention": false,
+    "priceUSD": {
+      "$numberDecimal": "60.00"
+    }
+  },
+  {
+    "_id": 12,
+    "_class": "EmergencyService",
+    "parentClass": "MaintenanceService",
+    "serviceId": 12,
+    "serviceName": "Emergency technical visit",
+    "category": "Emergency",
+    "defaultPriority": "high",
+    "taskType": "Corrective",
+    "requiresImmediateAttention": true,
+    "priceUSD": {
+      "$numberDecimal": "75.00"
+    }
+  },
+  {
+    "_id": 13,
+    "_class": "PreventiveService",
+    "parentClass": "MaintenanceService",
+    "serviceId": 13,
+    "serviceName": "Cleaning and lubrication",
+    "category": "Preventive",
+    "defaultPriority": "low",
+    "taskType": "Preventive",
+    "requiresImmediateAttention": false,
+    "priceUSD": {
+      "$numberDecimal": "20.00"
+    }
+  },
+  {
+    "_id": 14,
+    "_class": "DiagnosticService",
+    "parentClass": "MaintenanceService",
+    "serviceId": 14,
+    "serviceName": "Insulation test",
+    "category": "Diagnostic",
+    "defaultPriority": "medium",
+    "taskType": "Inspection",
+    "requiresImmediateAttention": false,
+    "priceUSD": {
+      "$numberDecimal": "35.00"
+    }
+  }
+]
