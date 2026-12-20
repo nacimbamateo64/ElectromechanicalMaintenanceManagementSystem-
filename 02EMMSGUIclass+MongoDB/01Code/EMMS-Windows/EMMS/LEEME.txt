@@ -1,0 +1,16 @@
+EMMS v0.8 para Windows (Java incluido: NO necesita instalar Java)
+================================================================
+
+1. Haga clic derecho en EMMS-Windows.zip > "Extraer todo..." > Extraer.
+   (No lo abra desde dentro del .zip.)
+2. Opcional: mueva la carpeta EMMS a donde quiera (por ejemplo Documentos).
+3. Doble clic en EMMS.exe
+   Para tenerlo en el Escritorio: clic derecho en EMMS.exe > Enviar a > Escritorio (crear acceso directo).
+
+Primera vez: si Windows muestra "Windows protegio su PC" (SmartScreen), haga clic en
+"Mas informacion" > "Ejecutar de todas formas". Aparece porque el programa no tiene
+firma digital comprada; solo pasa una vez.
+
+Al abrir, EMMS pide la cadena de conexion de MongoDB Atlas (mongodb+srv://...), la prueba y la
+guarda para ese usuario. Autorice la IP del equipo en Atlas > Network Access.
+Usuario inicial (si la base esta vacia): admin / Admin123*
