@@ -1,0 +1,16 @@
+[
+  {
+    "_id": 1,
+    "historyId": 1,
+    "maintenanceDate": "2026-10-20",
+    "maintenanceType": "Preventive",
+    "description": "Motor cleaning, lubrication and electrical connection check."
+  },
+  {
+    "_id": 2,
+    "historyId": 2,
+    "maintenanceDate": "2026-11-05",
+    "maintenanceType": "Corrective",
+    "description": "Bearing replacement after abnormal vibration was detected."
+  }
+]

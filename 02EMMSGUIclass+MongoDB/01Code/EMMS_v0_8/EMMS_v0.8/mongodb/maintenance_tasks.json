@@ -1,0 +1,62 @@
+[
+  {
+    "_id": 1,
+    "workOrderId": 1,
+    "taskId": 1,
+    "taskDescription": "Inspect electrical connections",
+    "taskType": "Preventive",
+    "estimatedDuration": 1.5,
+    "isCompleted": true,
+    "partIds": [],
+    "regulationIds": [
+      1,
+      2
+    ]
+  },
+  {
+    "_id": 2,
+    "workOrderId": 1,
+    "taskId": 2,
+    "taskDescription": "Clean and lubricate moving parts",
+    "taskType": "Preventive",
+    "estimatedDuration": 2.0,
+    "isCompleted": true,
+    "partIds": [
+      3
+    ],
+    "regulationIds": [
+      3
+    ]
+  },
+  {
+    "_id": 3,
+    "workOrderId": 2,
+    "taskId": 3,
+    "taskDescription": "Check pump motor performance and water flow",
+    "taskType": "Preventive",
+    "estimatedDuration": 1.0,
+    "isCompleted": false,
+    "partIds": [
+      1
+    ],
+    "regulationIds": [
+      1
+    ]
+  },
+  {
+    "_id": 4,
+    "workOrderId": 3,
+    "taskId": 4,
+    "taskDescription": "Compressor oil change",
+    "taskType": "Preventive",
+    "estimatedDuration": 1.0,
+    "isCompleted": true,
+    "partIds": [
+      2,
+      4
+    ],
+    "regulationIds": [
+      2
+    ]
+  }
+]
